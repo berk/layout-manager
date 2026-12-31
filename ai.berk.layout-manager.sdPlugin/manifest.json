@@ -1,0 +1,61 @@
+{
+	"$schema": "https://schemas.elgato.com/streamdeck/plugins/manifest.json",
+	"Name": "Layout Manager",
+	"Version": "0.1.0.0",
+	"Author": "Berk",
+	"Actions": [
+		{
+			"Name": "Layout",
+			"UUID": "ai.berk.layout-manager.layout",
+			"Icon": "imgs/actions/layout/icon",
+			"Tooltip": "Arrange the windows on the current desktop in a layout.",
+			"PropertyInspectorPath": "ui/layout.html",
+			"Controllers": [
+				"Keypad"
+			],
+			"States": [
+				{
+					"Image": "imgs/actions/layout/key",
+					"TitleAlignment": "bottom",
+					"FontSize": 11
+				}
+			]
+		},
+		{
+			"Name": "Undo Layout",
+			"UUID": "ai.berk.layout-manager.undo-layout",
+			"Icon": "imgs/actions/undo-layout/icon",
+			"Tooltip": "Put windows back where they were before a layout moved them.",
+			"Controllers": [
+				"Keypad"
+			],
+			"States": [
+				{
+					"Image": "imgs/actions/undo-layout/key",
+					"TitleAlignment": "bottom",
+					"FontSize": 11
+				}
+			]
+		}
+	],
+	"Category": "Layout Manager",
+	"CategoryIcon": "imgs/plugin/category-icon",
+	"CodePath": "bin/plugin.js",
+	"Description": "Arrange the windows on your desktop in layouts from your Stream Deck.",
+	"Icon": "imgs/plugin/marketplace",
+	"SDKVersion": 3,
+	"Software": {
+		"MinimumVersion": "7.1"
+	},
+	"OS": [
+		{
+			"Platform": "mac",
+			"MinimumVersion": "15"
+		}
+	],
+	"Nodejs": {
+		"Version": "24",
+		"Debug": "enabled"
+	},
+	"UUID": "ai.berk.layout-manager"
+}

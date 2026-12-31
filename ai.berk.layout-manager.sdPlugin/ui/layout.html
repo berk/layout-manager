@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<title>Layout Settings</title>
+		<meta charset="utf-8" />
+		<link rel="stylesheet" href="layoutmanager.css" />
+		<script src="sdpi-components.js"></script>
+	</head>
+
+	<body>
+		<sdpi-item id="access-row" hidden>
+			<div class="notice">
+				<span id="access-message"></span>
+				<button id="access-button" type="button">Open Settings</button>
+			</div>
+		</sdpi-item>
+
+		<sdpi-item label="Layout">
+			<div class="picker-row">
+				<select id="layout" aria-label="Layout"></select>
+				<button id="refresh" type="button" title="Refresh" aria-label="Refresh">↻</button>
+			</div>
+		</sdpi-item>
+
+		<sdpi-item>
+			<div id="preview" class="preview" aria-hidden="true"></div>
+		</sdpi-item>
+
+		<sdpi-item label="Custom">
+			<div class="button-row">
+				<button id="new-layout" type="button">New layout</button>
+				<button id="edit-layout" type="button" hidden>Edit</button>
+				<button id="delete-layout" type="button" hidden>Delete</button>
+			</div>
+		</sdpi-item>
+
+		<div id="editor" hidden>
+			<sdpi-item label="Name">
+				<input id="layout-name" type="text" maxlength="40" placeholder="My layout" />
+			</sdpi-item>
+			<sdpi-item label="Cells">
+				<div id="grid-editor" class="grid-editor"></div>
+				<div class="hint">Click a cell to select it. Split it, change its share, or remove it.</div>
+				<div class="button-row">
+					<button id="split-columns" type="button">Split ↔</button>
+					<button id="split-rows" type="button">Split ↕</button>
+					<button id="remove-cell" type="button">Remove</button>
+				</div>
+				<label class="share-row" id="share-row" hidden>
+					<span>Share</span>
+					<input id="share" type="range" min="10" max="90" step="5" />
+					<span id="share-value"></span>
+				</label>
+			</sdpi-item>
+			<sdpi-item>
+				<div class="button-row">
+					<button id="save-layout" type="button" class="primary">Save layout</button>
+					<button id="cancel-layout" type="button">Cancel</button>
+				</div>
+			</sdpi-item>
+		</div>
+
+		<sdpi-item label="Apps">
+			<div id="apps" class="apps"></div>
+			<div class="hint">An app's frontmost window starts in its cell. Leave a cell on Any app to fill it with the next window.</div>
+		</sdpi-item>
+
+		<sdpi-item label="Repeat">
+			<sdpi-checkbox setting="rotate" default="true" label="Rotate windows on each press"></sdpi-checkbox>
+		</sdpi-item>
+
+		<sdpi-item id="extras-row">
+			<sdpi-checkbox setting="extras" default="true" label="Include extra windows in the rotation"></sdpi-checkbox>
+		</sdpi-item>
+
+		<sdpi-item label="Display">
+			<select id="display" setting="display" aria-label="Display">
+				<option value="">Display with the front window</option>
+			</select>
+		</sdpi-item>
+
+		<sdpi-item label="Gap">
+			<sdpi-range setting="gap" default="8" min="0" max="40" step="1" showlabels></sdpi-range>
+		</sdpi-item>
+
+		<sdpi-item id="message-row" hidden>
+			<span class="message" role="status"></span>
+		</sdpi-item>
+
+		<script src="layoutmanager.js"></script>
+	</body>
+</html>
