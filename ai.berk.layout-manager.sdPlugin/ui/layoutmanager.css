@@ -72,6 +72,10 @@ input[type="text"]:focus {
 	border-radius: 4px;
 }
 
+.preview .cell.filled {
+	background: rgba(79, 127, 209, 0.45);
+}
+
 .preview .cell,
 .grid-editor .cell {
 	position: absolute;

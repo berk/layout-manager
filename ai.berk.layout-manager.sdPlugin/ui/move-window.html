@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<title>Move Window Settings</title>
+		<meta charset="utf-8" />
+		<link rel="stylesheet" href="layoutmanager.css" />
+		<script src="sdpi-components.js"></script>
+	</head>
+
+	<body>
+		<sdpi-item id="access-row" hidden>
+			<div class="notice">
+				<span id="access-message"></span>
+				<button id="access-button" type="button">Open Settings</button>
+			</div>
+		</sdpi-item>
+
+		<sdpi-item label="Placement">
+			<div class="picker-row">
+				<select id="placement" aria-label="Placement"></select>
+				<button id="refresh" type="button" title="Refresh" aria-label="Refresh">↻</button>
+			</div>
+		</sdpi-item>
+
+		<sdpi-item>
+			<div id="preview" class="preview" aria-hidden="true"></div>
+			<div class="hint" id="placement-hint"></div>
+		</sdpi-item>
+
+		<sdpi-item label="Display">
+			<select id="display" setting="display" aria-label="Display">
+				<option value="">Display with the front window</option>
+			</select>
+		</sdpi-item>
+
+		<sdpi-item label="Gap">
+			<sdpi-range setting="gap" default="0" min="0" max="40" step="1" showlabels></sdpi-range>
+		</sdpi-item>
+
+		<sdpi-item id="message-row" hidden>
+			<span class="message" role="status"></span>
+		</sdpi-item>
+
+		<script src="move-window.js"></script>
+	</body>
+</html>

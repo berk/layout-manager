@@ -4,6 +4,7 @@ Layout Manager is an [Elgato Stream Deck](https://www.elgato.com/stream-deck) pl
 
 - **Arrange with one press.** Pick from 12 built-in layouts, or build your own.
 - **Rotate with more presses.** Each press moves every window up a cell and brings in the next window, so every window gets a turn.
+- **Move one window, or several.** A **Move Window** key uses the same placements as macOS: halves, quarters, Fill, Center, Arrange, and Previous Size.
 - **Go back.** After the last rotation, the next press puts every window back where it was. An **Undo Layout** key does the same at any time.
 - **Pin apps to cells.** Choose which app starts in each cell.
 
@@ -14,6 +15,7 @@ Layout Manager is an [Elgato Stream Deck](https://www.elgato.com/stream-deck) pl
 - [Getting started](#getting-started)
 - [Actions](#actions)
 - [Layout settings](#layout-settings)
+- [Move Window settings](#move-window-settings)
 - [Custom layouts](#custom-layouts)
 - [Troubleshooting](#troubleshooting)
 - [Development](#development)
@@ -59,7 +61,7 @@ pnpm exec streamdeck unlink ai.berk.layout-manager
 ## Getting started
 
 1. Open the Stream Deck app and find the **Layout Manager** category in the actions list.
-2. Drag **Layout** onto an empty key. It starts with the **Two columns** layout.
+2. Drag **Layout** onto an empty key. It starts with the **Two columns** layout. Drag **Move Window** onto another key to tile the front window; it starts with **Left**.
 3. Press the key. The first time, Layout Manager asks for Accessibility access. Click **Open System Settings**, turn on **Stream Deck** under **Privacy & Security › Accessibility**, and press the key again.
 
 macOS requires Accessibility access for any app that moves other apps' windows. Layout Manager uses it only to read and change window positions.
@@ -94,6 +96,22 @@ More details:
 
 The key shows a miniature of its layout and the layout's name. While its layout is showing, the key is highlighted, and during a rotation it shows the step, such as **2/4**.
 
+### Move Window
+
+Moves the front window, or arranges several windows, using the same placements as macOS **Window › Move & Resize**.
+
+| Group | Placements | What it does |
+| --- | --- | --- |
+| **Size** | Fill, Center | Fill expands the front window to the display. Center keeps its size and centers it. |
+| **Halves** | Left, Right, Top, Bottom | Moves the front window to that half of the display. |
+| **Quarters** | Top Left, Top Right, Bottom Left, Bottom Right | Moves the front window to that corner. |
+| **Arrange** | Left & Right, Right & Left, Top & Bottom, Bottom & Top, Quarters, Left & Quarters, Right & Quarters, Top & Quarters, Bottom & Quarters | Puts the front window in the first cell, then fills the other cells with the next windows on the display. |
+| **Restore** | Previous Size | Puts the front window back where it was before a Move Window key moved it. |
+
+The key shows a miniature of the placement. While the front window is already in that placement, the key is highlighted. **Previous Size** is gray when there is nothing to restore.
+
+Halves, quarters, Fill, and Center move only the front window. Arrange needs the windows that belong in the other cells; if fewer windows are open, the available windows still take the first cells.
+
 ### Undo Layout
 
 Puts every window on the display back where it was before a Layout key moved it. The key is gray when there is nothing to undo. There is nothing to configure.
@@ -112,6 +130,16 @@ Puts every window on the display back where it was before a Layout key moved it.
 Apps assigned to cells set the starting order and then rotate with the other windows. To always put the same apps in the same cells, turn rotation off.
 
 The preview shows the layout's cells and the apps assigned to them. The refresh button picks up apps you opened or quit.
+
+## Move Window settings
+
+| Setting | What it does |
+| --- | --- |
+| **Placement** | The macOS placement to apply. **Left** by default. |
+| **Display** | The display to move windows onto. By default, the display holding the front window. |
+| **Gap** | The space between windows and around the edges of the screen, from 0 to 40 points. 0 by default, matching macOS tiling. |
+
+The preview shows the cells the placement uses. For Arrange, cell 1 is the front window.
 
 ## Custom layouts
 
@@ -187,16 +215,17 @@ layout-manager/
 │   ├── manifest.json
 │   ├── bin/                        Build output, including the helper (generated)
 │   ├── imgs/                       Plugin, action, and default key images
-│   └── ui/                         The Layout settings panel
+│   └── ui/                         The Layout and Move Window settings panels
 ├── native/main.swift               The window helper
 ├── scripts/                        Helper build and icon scripts
 ├── src/
 │   ├── plugin.ts                   Entry point
 │   ├── key.ts                      KeyAction base class and error handling
-│   ├── icons.ts                    Key images drawn from layouts
+│   ├── icons.ts                    Key images drawn from layouts and placements
 │   ├── actions/key-action.ts       Stream Deck SDK adapter
 │   ├── keys/layout.ts              Layout and Undo Layout keys
-│   ├── layout/                     Layouts, the cycle, and custom layout storage
+│   ├── keys/move.ts                Move Window keys
+│   ├── layout/                     Layouts, placements, the cycle, and custom layout storage
 │   └── windows/                    Helper client
 └── test/                           Unit tests
 ```
